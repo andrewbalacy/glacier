@@ -1,0 +1,31 @@
+# Node
+web/node_modules/
+web/.next/
+web/out/
+web/.env*.local
+npm-debug.log*
+
+# Python
+api/.venv/
+api/__pycache__/
+api/**/__pycache__/
+api/*.egg-info/
+api/.pytest_cache/
+api/.ruff_cache/
+api/.coverage
+
+# Env — glob everything env-shaped (including backup/save variants like
+# .env.save) rather than enumerating exact filenames, since a prior
+# incident showed exact-name matching misses variants.
+.env*
+!.env.example
+
+# OS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# Private developer database, runtime and logs
+/.glacier-local/

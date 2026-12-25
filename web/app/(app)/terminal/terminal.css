@@ -1,0 +1,175 @@
+.gl-app:has(.gl-terminal) {
+  --background:#020509;
+  --panel:#070f18;
+  --border:#1b3041;
+  --muted:#182a39;
+  --muted-foreground:#9bafc2;
+  --surface:#08111c;
+  background:radial-gradient(ellipse 85% 380px at 63% 0,#10273c,transparent),var(--background);
+}
+.gl-app:has(.gl-terminal) main {padding-block:clamp(16px,1.6vw,38px)}
+.gl-terminal {
+  --space:clamp(12px,1.15vw,24px);
+  max-width:2600px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--space);
+}
+.gl-terminal :focus-visible {outline:2px solid #90daff;outline-offset:2px}
+.desk-strip,.desk-strip nav,.desk-strip a {display:flex;align-items:center;gap:12px}
+.desk-strip {justify-content:space-between}
+.desk-strip nav a {
+  padding:13px 18px;
+  font:500 14px var(--font-plex-mono);
+  border-radius:9px;
+  border:1px solid var(--border);
+  background:#07111bbb;
+}
+.desk-strip nav a[aria-current],.desk-strip nav a:hover {
+  border-color:#77caff88;
+  background:linear-gradient(115deg,#12324c,#0a1929);
+  box-shadow:inset 0 1px #a6e4ff24,0 0 22px #198aff0c;
+}
+.desk-strip strong {font:700 16px var(--font-figtree)}
+.desk-strip strong span {color:#95abbd;font-weight:500}
+.desk-price {margin-left:10px}
+.desk-health {font:12px var(--font-plex-mono);color:var(--muted-foreground)}
+.desk-health span+span {padding-left:12px;border-left:1px solid #314558}
+.desk-health svg,.desk-health:hover {color:#99dcff}
+.desk-main,.desk-stats {display:grid;gap:var(--space)}
+.desk-main {grid-template-columns:minmax(0,1fr) clamp(358px,26%,590px)}
+.desk-stats {grid-template-columns:1.08fr 1fr 1fr}
+.desk-stats>div {scroll-margin-top:150px;min-width:0}
+.desk-stats>div>div.bg-panel:only-child {height:100%}
+.gl-terminal .rounded-lg.bg-panel {
+  border-radius:13px;
+  border-color:#253c50;
+  background:linear-gradient(145deg,#0a1521,#050c14 80%);
+  box-shadow:inset 0 1px #cff0ff06;
+}
+.gl-terminal .panel-header-accent {
+  padding:16px 20px;
+  background:linear-gradient(120deg,#76c8ff09,transparent);
+}
+.gl-terminal .panel-header-accent:before {display:none}
+.gl-terminal .panel-header-accent>.text-sm {font-size:18px;font-weight:700;letter-spacing:-.02em}
+.gl-terminal .panel-header-accent>.text-xs {margin-top:4px}
+.gl-terminal .divide-y>div {padding-inline:20px;flex-wrap:wrap}
+.gl-terminal .divide-y>div:hover {background:#7acfff06}
+.gl-terminal .divide-y .rounded-full {font:600 12px var(--font-figtree);text-transform:none;letter-spacing:.01em}
+.desk-main>.bg-panel:last-child {display:flex;flex-direction:column}
+.desk-main .divide-y {display:grid;flex:1;grid-auto-rows:minmax(46px,auto)}
+.desk-main .divide-y>.flex-col {flex-direction:row;align-items:center;justify-content:space-between}
+.desk-main .divide-y>.flex-col>div:last-child {padding:0;margin-left:auto}
+.desk-main .divide-y .font-mono {font-size:13px}
+.desk-chart {display:flex;flex-direction:column;min-width:0}
+.gl-terminal .gradient-chart-panel {
+  background:radial-gradient(ellipse 80% 130% at 0 0,#183a54,transparent),#08131f;
+  padding:17px 20px;
+}
+.gl-terminal .gradient-chart-panel .text-xl {font-size:clamp(21px,1.7vw,32px);letter-spacing:-.035em}
+.gl-terminal .gradient-chart-panel>div:first-child>span {scale:1.18;margin-inline:3px}
+.gl-terminal .gradient-chart-panel>div:first-child .items-baseline {flex-wrap:wrap;row-gap:2px}
+.gl-terminal .desk-tools {flex-wrap:wrap}
+.gl-terminal .desk-tools :is(a,button) {
+  min-height:38px;
+  min-width:38px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#c8dbea;
+  border-color:#32495e;
+  background:#050f1966;
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+}
+.gl-terminal .desk-tools a {font-size:12px}
+.gl-terminal .desk-tools svg {width:17px;height:17px}
+.gl-terminal .desk-tools :is(a,button):hover {color:#dcf4ff;background:#18334a;border-color:#537fa0}
+.gl-terminal .desk-tools :is(a[aria-current],button[aria-expanded=true],button[aria-pressed=true]) {
+  color:#b9ecff;
+  background:linear-gradient(#1b4664,#103049);
+  border-color:#70c5f4aa;
+  box-shadow:inset 0 1px #bdefff21;
+}
+.gl-terminal .gradient-chart-panel+div {padding:11px 20px;font-size:12px}
+.gl-terminal .desk-chart .desk-plot {flex:1 0 auto;height:clamp(360px,44vh,740px);contain:size;padding-top:8px}
+.desk-range {padding:18px 16px;color:#adc1d3;font-size:12px}
+.desk-track {height:4px;border-radius:5px;margin:13px 0;position:relative;background:linear-gradient(90deg,#345371,#98deff)}
+.desk-track span {position:absolute;top:50%;translate:-50% -50%;height:10px;width:10px;border-radius:50%;background:white;box-shadow:0 0 10px #73cfff}
+.desk-stats>div:last-child {display:flex;flex-direction:column}
+.desk-stats>div:last-child>.grid {flex:1}
+.desk-stats>div:last-child .grid>div {display:grid;align-content:center}
+.desk-stats>div:last-child .font-mono {font-size:clamp(14px,1.18vw,23px)}
+.desk-stats:has(:target) :target>.bg-panel {border-color:#72bdea88}
+@media(min-width:1800px){
+  .gl-terminal .divide-y>div {padding:16px 24px}
+  .gl-terminal .divide-y .text-sm,.desk-main .divide-y .font-mono {font-size:16px}
+  .gl-terminal .panel-header-accent>.text-sm {font-size:21px}
+  .desk-strip nav a {padding:16px 24px;font-size:16px}
+}
+@media(max-width:1120px){
+  .desk-health span+span {display:none}
+  .desk-main {grid-template-columns:minmax(0,1fr) 320px}
+  .gl-terminal .divide-y>div {padding:10px 13px}
+  .desk-stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .desk-stats>div:last-child {grid-column:1/-1}
+  .desk-stats>div:last-child>.grid {grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:960px){
+  .desk-main {grid-template-columns:minmax(0,1fr)}
+  .desk-main .divide-y {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .desk-strip {flex-wrap:wrap}
+  .desk-strip nav {width:100%}
+  .desk-strip nav a {flex:1;justify-content:center}
+  .desk-health {margin-left:auto}
+  .desk-health span+span {display:block}
+  .gl-terminal .desk-chart .desk-plot {height:clamp(300px,44vh,450px)}
+}
+@media(max-width:760px){
+  .gl-app:has(.gl-terminal) main {padding:12px}
+  .desk-strip nav {gap:8px}
+  .desk-strip nav a {padding:11px 4px;font-size:12px;gap:7px}
+  .desk-strip strong {font-size:14px}
+  .desk-strip strong span,.desk-price {display:none}
+  .desk-health {font-size:11px;margin:auto}
+  .desk-main .divide-y,.desk-stats {grid-template-columns:minmax(0,1fr)}
+  .desk-stats>div:last-child>.grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gl-terminal .gradient-chart-panel {padding:12px}
+  .gl-terminal .gradient-chart-panel+div {padding:9px 12px;font-size:10px}
+  .gl-terminal .gradient-chart-panel .text-xl {font-size:20px}
+  .gl-terminal .gradient-chart-panel .text-sm {font-size:12px}
+  .gl-terminal .desk-tools {width:100%;gap:5px}
+  .gl-terminal .desk-tools :is(button,a) {min-height:40px}
+  .gl-terminal .desk-tools a {padding-inline:5px}
+  .gl-terminal .desk-tools>div:first-child {margin-right:auto}
+  .gl-terminal .desk-chart .desk-plot {height:clamp(265px,37svh,350px)}
+}
+@media(min-width:365px) and (max-width:455px){
+  .gl-terminal .desk-tools .indicator-label {display:none}
+  .gl-terminal .desk-tools button {width:40px;padding:0}
+}
+@media(max-width:364px){
+  .gl-terminal .desk-tools>div:first-child {width:100%}
+  .gl-terminal .desk-tools a,.gl-terminal .desk-tools>button:first-of-type {flex:1}
+  .gl-terminal .desk-tools button {min-width:42px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .desk-strip a,.gl-nav a,.gl-terminal .divide-y>div {transition:color .18s,background-color .18s,border-color .18s}
+}
+
+@media(max-width:1300px){
+  .desk-strip:has(nav a:nth-child(3)) {flex-wrap:wrap}
+  .desk-strip nav:has(a:nth-child(3)) {width:100%}
+  .desk-strip nav:has(a:nth-child(3)) a {flex:1;justify-content:center;padding-inline:6px}
+  .desk-strip:has(nav a:nth-child(3)) .desk-health {margin-left:auto}
+}
+@media(max-width:860px){.desk-strip nav:has(a:nth-child(3)) .desk-price {display:none}}
+@media(max-width:540px){
+  .desk-strip nav:has(a:nth-child(3)) {gap:6px}
+  .desk-strip nav:has(a:nth-child(3)) a {display:grid;grid-template-columns:auto auto;gap:5px}
+  .desk-strip nav:has(a:nth-child(3)) a>span:last-child {grid-column:1/-1;text-align:center}
+  .desk-strip:has(nav a:nth-child(3)) .desk-health {margin:auto}
+}

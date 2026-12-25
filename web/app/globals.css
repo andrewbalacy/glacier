@@ -1,0 +1,372 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Height-based variant for the marketing homepage: laptop-class
+   screens are physically shorter than desktop monitors even at
+   similar widths, so width-only clamp()s still feel oversized there. */
+@custom-variant short (@media (max-height: 920px));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-figtree);
+  --font-mono: var(--font-plex-mono);
+  --font-display: var(--font-figtree);
+  --color-panel: var(--panel);
+  --color-panel-elevated: var(--panel-elevated);
+
+  /* Financial semantics — distinct from brand accents on purpose. */
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-volatility: var(--volatility);
+
+  /* Brand accents — Glacier (three-stop steel → glacier → ice blue). */
+  --color-glacier-start: var(--glacier-start);
+  --color-glacier-mid: var(--glacier-mid);
+  --color-glacier-end: var(--glacier-end);
+  --color-ink: var(--ink);
+  --color-mist: var(--mist);
+
+  /* Asset identity — never reused for generic UI. */
+  --color-btc: var(--btc);
+  --color-eth: var(--eth);
+  --color-sol: var(--sol);
+
+  --color-chart-1: var(--btc);
+  --color-chart-2: var(--eth);
+  --color-chart-3: var(--positive);
+  --color-chart-4: var(--negative);
+  --color-chart-5: var(--glacier-end);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * GLACIER (v0.2.0). Single-theme dark by design; there is intentionally
+ * no light mode. :root and .dark hold the same palette so there's no
+ * flash regardless of class application.
+ */
+:root,
+.dark {
+  /* Core palette */
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --surface-elevated: #161616;
+  --line: #262626;
+  --ink: #f5f5f5;
+  --mist: #a1a1aa;
+
+  /* Glacier brand gradient — steel → glacier → ice */
+  --glacier-start: #456a91;
+  --glacier-mid: #7cb5db;
+  --glacier-end: #a5d8f3;
+
+  /* Financial semantics */
+  --positive: #22c55e;
+  --negative: #ef4444;
+  --volatility: #fbbf24;
+
+  /* Asset identity accents — authentic per-network colors */
+  --btc: #f7931a;
+  --eth: #627eea;
+  --sol: #9945ff;
+  --sol-teal: #14f195;
+
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --panel: var(--surface);
+  --panel-elevated: var(--surface-elevated);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--ink);
+  --primary: var(--glacier-end);
+  --primary-foreground: #0a0a0a;
+  --secondary: var(--surface-elevated);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-elevated);
+  --muted-foreground: var(--mist);
+  --accent: var(--surface-elevated);
+  --accent-foreground: var(--ink);
+  --destructive: var(--negative);
+  --border: var(--line);
+  --input: rgba(245, 245, 245, 0.12);
+  --ring: rgba(165, 216, 243, 0.5);
+  --radius: 0.625rem;
+
+  /* Legacy aliases kept so untouched call sites (text-market-up/down)
+     keep working — financial semantics, not brand color. */
+  --market-up: var(--positive);
+  --market-down: var(--negative);
+
+  /* ---------------------------------------------------------------
+   * Fluid design tokens — introduced for the homepage, meant to be
+   * reused for any future large hero/marketing surface (Phase D's
+   * terminal redesign included). clamp() ties each value to viewport
+   * WIDTH continuously, so there's no hard jump at a breakpoint; the
+   * `-compact` pair is swapped in via the `short` variant (above) for
+   * physically shorter laptop-class screens, where a width-only clamp
+   * still reads as oversized even at desktop widths.
+   * --------------------------------------------------------------- */
+  --text-display-lg: clamp(2.25rem, 5.4vw, 5.5rem);
+  --text-display-md: clamp(2rem, 4.2vw, 4.25rem);
+
+  --space-hero-y: clamp(3rem, 7vw, 7rem);
+  --space-hero-y-compact: clamp(2rem, 5vw, 3.5rem);
+  --space-section-y: clamp(2.5rem, 5vw, 5rem);
+  --space-section-y-compact: clamp(1.5rem, 3.5vw, 2.5rem);
+  --space-stack: clamp(1rem, 2.5vw, 2rem);
+  --space-stack-compact: clamp(0.75rem, 1.5vw, 1.25rem);
+
+  /* Horizon glow height — shared with the hero's own bottom padding
+     (see .glacier-horizon and the hero section's pb) so the two can
+     never drift out of sync and the glow can never reach high enough
+     to intersect the CTA above it. */
+  --horizon-h: clamp(90px, 9vw, 160px);
+  --horizon-h-compact: clamp(60px, 7vw, 100px);
+
+  /* Terminal workspace — fluid outer gutter, independent of the
+     site-wide max-w-7xl used by Markets/Research/Asset. Scales from a
+     tight laptop gutter up to a generous one on ultra-wide monitors
+     without ever going edge-to-edge. */
+  --terminal-gutter: clamp(1rem, 2.5vw, 3rem);
+  --terminal-max-w: 2200px;
+}
+
+@theme inline {
+  --color-market-up: var(--market-up);
+  --color-market-down: var(--market-down);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * Glacier gradients & surfaces — hand-authored, used selectively (hero
+ * sections, elevated panels), never globally. Restrained blue radial
+ * glows and thin borders, not neon/glow/glassmorphism.
+ * ------------------------------------------------------------------- */
+
+@layer components {
+  /* Glacier Atmosphere — hero sections, the single most recognizable
+     brand surface. A quiet blue radial glow against near-black, not a
+     saturated wash. */
+  .gradient-glacier-atmosphere {
+    background:
+      radial-gradient(ellipse 120% 90% at 50% -20%, rgba(69, 106, 145, 0.35) 0%, rgba(69, 106, 145, 0.08) 45%, transparent 75%),
+      radial-gradient(ellipse 90% 70% at 85% 100%, rgba(165, 216, 243, 0.08) 0%, transparent 70%),
+      var(--bg);
+  }
+
+  /* Glacier text gradient — headline accents and the wordmark's single
+     colored element. Left intentionally crisp (two stops), not a
+     shifting rainbow. */
+  .text-gradient-glacier {
+    background: linear-gradient(100deg, var(--glacier-start) 0%, var(--glacier-mid) 55%, var(--glacier-end) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  /* Surface Depth — panels, nav, chart containers, elevated surfaces. */
+  .gradient-surface-depth {
+    background: linear-gradient(165deg, var(--surface-elevated) 0%, var(--surface) 65%, var(--bg) 100%);
+  }
+
+  /* Glacier Reserve — restrained highlight panels (research benchmarks). */
+  .gradient-glacier-reserve {
+    background: linear-gradient(
+      120deg,
+      rgba(165, 216, 243, 0.1) 0%,
+      rgba(69, 106, 145, 0.04) 55%,
+      transparent 100%
+    );
+  }
+
+  /* Asset Atmospheres — extensible per-asset backgrounds. */
+  .gradient-atmosphere-btc {
+    background: radial-gradient(circle at 78% 15%, rgba(247, 147, 26, 0.18) 0%, rgba(247, 147, 26, 0.03) 45%, transparent 72%);
+  }
+  .gradient-atmosphere-eth {
+    background: radial-gradient(circle at 78% 15%, rgba(98, 126, 234, 0.18) 0%, rgba(98, 126, 234, 0.03) 45%, transparent 72%);
+  }
+  .gradient-atmosphere-sol {
+    background: radial-gradient(circle at 78% 15%, rgba(153, 69, 255, 0.18) 0%, rgba(20, 241, 149, 0.04) 45%, transparent 72%);
+  }
+
+  /* Primary CTA — Glacier gradient fill, dark text (light background). */
+  .btn-glacier {
+    background: linear-gradient(135deg, var(--glacier-start) 0%, var(--glacier-mid) 55%, var(--glacier-end) 100%);
+    color: #0a0a0a;
+  }
+  .btn-glacier:hover {
+    filter: brightness(1.06);
+  }
+
+  /* Secondary CTA — bordered, transparent. */
+  .btn-glacier-outline {
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: transparent;
+  }
+  .btn-glacier-outline:hover {
+    border-color: rgba(245, 245, 245, 0.3);
+    background: var(--surface-elevated);
+  }
+
+  /* Homepage hero's curved horizon glow — a self-contained "half pill":
+     flat bottom flush with the section edge, fully elliptical top edge
+     (the classic border-radius 50%/100% dome trick), so its visible
+     height is just the element's own height — no negative-offset or
+     overflow-clipping math required. A thin illuminated line sits on
+     the crest; a radial atmosphere glows outward from it in every
+     direction (tapering left/right as well as up/down), and the whole
+     thing is masked so it fades out before reaching the side edges. */
+  .glacier-horizon {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 150%;
+    height: var(--horizon-h);
+    max-width: 1800px;
+    transform: translateX(-50%);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 20%, black 80%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, black 20%, black 80%, transparent 100%);
+    background: radial-gradient(
+      ellipse 65% 100% at 50% 0%,
+      rgba(165, 216, 243, 0.2) 0%,
+      rgba(124, 181, 219, 0.08) 40%,
+      rgba(69, 106, 145, 0.025) 65%,
+      transparent 85%
+    );
+  }
+  .glacier-horizon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border-top: 1.5px solid rgba(200, 230, 250, 0.45);
+  }
+
+  @media (max-height: 920px) {
+    .glacier-horizon {
+      height: var(--horizon-h-compact);
+    }
+  }
+
+  /* Terminal header glow — a thin illuminated horizon line under the
+     flush top bar, scaled down from .glacier-horizon for a 56px strip
+     rather than a full hero. Intentional/restrained, not a wash. */
+  .glacier-header-glow {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(69, 106, 145, 0.5) 30%,
+      rgba(165, 216, 243, 0.65) 50%,
+      rgba(69, 106, 145, 0.5) 70%,
+      transparent 100%
+    );
+    box-shadow: 0 0 16px 1px rgba(124, 181, 219, 0.3);
+    pointer-events: none;
+  }
+
+  /* Primary chart panel — a quiet blue corner wash behind the toolbar,
+     distinct from the homepage's hero-scale atmosphere (much smaller,
+     confined to the panel's own header area, never behind the plot
+     itself where it would fight the candles for contrast). */
+  .gradient-chart-panel {
+    background:
+      radial-gradient(ellipse 60% 100% at 0% 0%, rgba(69, 106, 145, 0.14) 0%, transparent 60%),
+      radial-gradient(ellipse 45% 80% at 100% 0%, rgba(165, 216, 243, 0.08) 0%, transparent 55%),
+      var(--surface);
+  }
+
+  /* Panel header accent — a short glacier-blue tick before each panel's
+     title, the one repeated "intentional blue accent" unifying every
+     terminal panel (Markets, Intelligence, Order Book, Indicators,
+     Performance) without tinting their borders or backgrounds. */
+  .panel-header-accent {
+    position: relative;
+    padding-left: 0.875rem;
+  }
+  .panel-header-accent::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    bottom: 0.1em;
+    width: 2.5px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--glacier-end), var(--glacier-start));
+  }
+
+  /* Subtle engineering-grade diagonal texture — decorative only, and
+     deliberately faint: texture, not a visible stripe pattern. */
+  .pattern-diagonal {
+    background-image: repeating-linear-gradient(
+      128deg,
+      rgba(245, 245, 245, 0.012) 0px,
+      rgba(245, 245, 245, 0.012) 1px,
+      transparent 1px,
+      transparent 26px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.local-notice {
+  background:#0d2030;
+  color:#acdfff;
+  padding:4px 8px;
+  font:500 10px var(--font-plex-mono);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  text-align:center;
+}
