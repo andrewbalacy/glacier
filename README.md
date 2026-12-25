@@ -61,7 +61,9 @@ GitHub Actions runs lint, the API tests, the type check and the web build.
 
 ## About this repository
 
-This is a clean copy of Glacier v0.2.0, published without the earlier development history. The interface font here is Figtree. The project was built with Claude Code as a coding assistant.
+This is a clean copy of Glacier v0.2.0, published without the earlier development history. The interface font here is Figtree.
+
+I set the scope, the data rules and the release checks. Claude Code wrote most of the code.
 
 ## Credits
 
