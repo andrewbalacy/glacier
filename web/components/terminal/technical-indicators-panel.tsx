@@ -74,7 +74,7 @@ export function TechnicalIndicatorsPanel({
           }
         />
         <IndicatorRow
-          label="MACD (12, 26, 9)"
+          label="MACD histogram"
           value={macdHist !== null ? macdHist.toFixed(2) : "—"}
           tone={macdTone}
           toneLabel={macdLabel}
